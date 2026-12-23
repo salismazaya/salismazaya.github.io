@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const yearElement = document.querySelector('#current-year');
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
     // Neobrutalism-style "jump" scrolling (no smooth scroll)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
