@@ -1,0 +1,17 @@
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with first 5 $posts }}
+<section class="home-section home-posts">
+  <div class="section-head">
+    <h2>Recent Posts</h2>
+    <a class="section-link" href="{{ "/posts/" | relLangURL }}">All posts →</a>
+  </div>
+  <ul class="recent-post-list">
+    {{- range . }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

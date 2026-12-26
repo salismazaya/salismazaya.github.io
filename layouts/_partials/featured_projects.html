@@ -1,0 +1,28 @@
+{{- $projects := where site.RegularPages "Section" "projects" }}
+{{- $featured := where $projects "Params.featured" true }}
+{{- with $featured }}
+<section class="home-section home-projects">
+  <div class="section-head">
+    <h2>Featured Projects</h2>
+    <a class="section-link" href="{{ "/projects/" | relLangURL }}">All projects →</a>
+  </div>
+  <div class="projects-grid">
+    {{- range . }}
+    <article class="project-card">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Description }}</p>
+      <div class="project-meta">
+        {{- with .Params.tags }}
+        <div class="project-tags">
+          {{- range . }}<span class="project-tag">{{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+        {{- with .Params.link }}
+        <a class="project-ext" href="{{ . }}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

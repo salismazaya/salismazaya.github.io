@@ -1,0 +1,21 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    <header class="entry-header">
+        {{- with resources.Get "img/avatar.png" }}
+        {{- $avatar := .Resize "240x webp q85" | fingerprint }}
+        <img class="home-avatar" src="{{ $avatar.RelPermalink }}" alt="Salis Mazaya" width="120" height="120" loading="eager">
+        {{- end }}
+        <h1>{{ .Title | markdownify }}</h1>
+        {{- with site.Params.tagline }}
+        <p class="tagline">{{ . }}</p>
+        {{- end }}
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </footer>
+</article>
+{{- end }}
